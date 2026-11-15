@@ -8,9 +8,9 @@ export const BLOX_BRIDGE = {
   npmUrl: "https://www.npmjs.com/package/tufan-blox-bridge",
   releasesUrl: "https://github.com/drgost1/Tufan-Blox-Bridge/releases/latest",
   installCommand: "npx -y tufan-blox-bridge@latest setup",
-  metaTitle: "Roblox Studio MCP Server and Plugin | Tufan-Blox-Bridge",
+  metaTitle: "Free Roblox Studio MCP Server and Plugin | Tufan-Blox-Bridge",
   metaDescription:
-    "Free Roblox Studio MCP server and plugin. Connect Claude Code, Cursor or any MCP client to Studio with 87 tools, git history, snapshots, a disk backup of your GUIs and a backdoor scanner.",
+    "Free Roblox Studio MCP server and plugin for Claude Code, Cursor or any MCP client: 87 tools, snapshots, git history, GUI backup and a backdoor scanner.",
   intro:
     "Tufan-Blox-Bridge connects Claude Code, Cursor or any MCP client to Roblox Studio. Your AI gets 87 tools for Luau scripts, instances and properties, and you get snapshots, a disk backup of every GUI and model, git history and a backdoor scanner to keep its work safe.",
   homePitch:

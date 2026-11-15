@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import FloatingEmbers from "@/components/FloatingEmbers";
+import CopyButton from "@/components/bloxbridge/CopyButton";
+import { BLOX_GUIDE_LIST, guidePath } from "@/lib/bloxGuides";
 import { BLOX_BRIDGE_FEATURE_ICONS, DiscordIcon, ExternalLinkIcon } from "@/components/Icons";
 import { SOCIALS } from "@/lib/constants";
 import { scrollToId } from "@/lib/sections";
@@ -19,8 +20,6 @@ import {
 } from "@/lib/bloxBridge";
 import { useReveal } from "@/lib/useReveal";
 
-const COPIED_RESET_MS = 1800;
-
 function SectionHeading({ kicker, lead, accent }: { kicker: string; lead: string; accent: string }) {
   const ref = useReveal<HTMLDivElement>();
   return (
@@ -30,32 +29,6 @@ function SectionHeading({ kicker, lead, accent }: { kicker: string; lead: string
         {lead} <span className="text-storm-red">{accent}</span>
       </h2>
     </div>
-  );
-}
-
-function CopyButton({ text, label }: { text: string; label: string }) {
-  const [copied, setCopied] = useState(false);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), COPIED_RESET_MS);
-    } catch {
-      // Clipboard blocked by the browser: the text stays on screen to select by hand.
-      setCopied(false);
-    }
-  };
-
-  return (
-    <button
-      type="button"
-      onClick={copy}
-      aria-label={label}
-      className="min-h-11 shrink-0 rounded-lg border border-white/15 px-4 text-xs font-semibold uppercase tracking-widest text-storm-light transition-colors duration-300 hover:border-storm-red/50 hover:bg-white/5"
-    >
-      <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
-    </button>
   );
 }
 
@@ -89,6 +62,7 @@ export default function BloxBridgeContent() {
   const proofRef = useReveal<HTMLDivElement>({ selector: ".proof-reveal", stagger: 0.1 });
   const compareRef = useReveal<HTMLDivElement>();
   const faqRef = useReveal<HTMLDivElement>({ selector: ".faq-reveal", stagger: 0.05 });
+  const guidesRef = useReveal<HTMLDivElement>({ selector: ".guide-reveal", stagger: 0.08 });
 
   return (
     <>
@@ -186,6 +160,14 @@ export default function BloxBridgeContent() {
                   <CopyButton text={BLOX_BRIDGE.installCommand} label="Copy the install command" />
                 </div>
               </div>
+
+              <p className="text-sm leading-relaxed text-storm-muted">
+                Using Codex, Antigravity, Gemini CLI, VS Code or Claude Desktop? The{" "}
+                <Link href={`/${BLOX_BRIDGE.slug}/setup`} className="text-storm-light underline transition-colors hover:text-storm-red">
+                  Roblox Studio MCP setup guide
+                </Link>{" "}
+                has the config for each, plus how to turn on Roblox&apos;s built-in server.
+              </p>
 
               <div className="rounded-xl border border-white/10 bg-storm-black/70 p-4 sm:p-5">
                 <div className="mb-3 flex items-center justify-between gap-3">
@@ -315,6 +297,28 @@ export default function BloxBridgeContent() {
           <p className="mt-4 text-xs leading-relaxed text-storm-muted">
             Based on each server&apos;s published tool list in November 2026. Roblox updates its server often, so check its tool list for changes.
           </p>
+        </div>
+      </section>
+
+      {/* Guides */}
+      <section className="relative bg-storm-black px-6 pt-16 sm:pt-24">
+        <div className="relative z-10 mx-auto max-w-7xl min-w-0">
+          <SectionHeading kicker="Guides" lead="ROBLOX STUDIO MCP" accent="GUIDES" />
+          <div ref={guidesRef} className="grid gap-5 sm:grid-cols-3 sm:gap-6">
+            {BLOX_GUIDE_LIST.map((guide) => (
+              <Link
+                key={guide.slug}
+                href={guidePath(guide)}
+                className="guide-reveal glass-card accent-line card-shimmer group relative min-w-0 overflow-hidden rounded-xl p-6 pl-8"
+              >
+                <h3 className="mb-2 text-xl font-bold text-storm-light transition-colors duration-300 group-hover:text-storm-red sm:text-2xl">
+                  {guide.cardTitle}
+                </h3>
+                <p className="mb-4 text-sm leading-relaxed text-storm-muted">{guide.cardSummary}</p>
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-storm-red">Read the guide &rarr;</span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

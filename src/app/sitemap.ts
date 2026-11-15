@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { BLOX_BRIDGE } from "@/lib/bloxBridge";
+import { BLOX_GUIDE_LIST, guidePath } from "@/lib/bloxGuides";
 import { SERVICE_PAGE_LIST, SITE_URL } from "@/lib/servicePages";
 
 // No lastModified: `new Date()` stamped every URL with the build time, a date
@@ -21,6 +22,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.9,
     },
+    ...BLOX_GUIDE_LIST.map((guide) => ({
+      url: `${SITE_URL}${guidePath(guide)}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     ...SERVICE_PAGE_LIST.map((page) => ({
       url: `${SITE_URL}/${page.slug}`,
       changeFrequency: "monthly" as const,
