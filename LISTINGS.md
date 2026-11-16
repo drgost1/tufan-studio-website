@@ -8,7 +8,7 @@ Status key: **live**, **pending** (submitted, waiting on someone), **todo** (not
 
 ## Tufan-Blox-Bridge (Roblox Studio MCP server and plugin)
 
-Current version: **1.1.0**, **87 tools** (29 in core mode). Site hub: https://www.tufanstudio.net/roblox-studio-mcp
+Current version: **1.1.0**, **87 tools** (28 in core mode, 50 in read-only mode). Site hub: https://www.tufanstudio.net/roblox-studio-mcp
 
 ### Listings
 
@@ -16,7 +16,7 @@ Current version: **1.1.0**, **87 tools** (29 in core mode). Site hub: https://ww
 |---|---|---|---|
 | GitHub repo | https://github.com/drgost1/Tufan-Blox-Bridge | live | Repo homepage field points to the site hub. README links the site, the 3 guides and Tufan Studio. |
 | npm | https://www.npmjs.com/package/tufan-blox-bridge | live | npm shows `server/README.md` from the **last published version**, so README edits appear on npm only after the next publish. |
-| Glama | https://glama.ai/mcp/servers/drgost1/Tufan-Blox-Bridge | live | Approved 2026-11-16. Dockerfile form: build step `cd server && npm install && npm run build`, CMD `node server/dist/index.js`, Node 26, no placeholder env. Build test passed and a release was created. TDQS 3.3/5 (Tool Count 1/5 because of 87 tools). Admin: `/admin/dockerfile`. |
+| Glama | https://glama.ai/mcp/servers/drgost1/Tufan-Blox-Bridge | live | Approved 2026-11-16. Dockerfile form: build step `cd server && npm install && npm run build`, CMD `node server/dist/index.js`, Node 26, no placeholder env. Build test passed and a release was created. TDQS 3.3/5 on release 0.1.0 (Tool Count 1/5 because of 87 tools). Release 0.1.1 (2026-11-16, commit 6681d02) adds annotations and parameter descriptions; `npm run check:tools` in `server/` is the gate before any rebuild. Glama only sees new commits after **Admin > Repository > Sync Server**, then build from `/admin/dockerfile` and press Create Release on the test page. |
 | mcpservers.org | https://mcpservers.org | live | Approved 2026-11-16 (free tier, contact info@tufanstudio.net). |
 | awesome-mcp-servers | https://github.com/punkpeye/awesome-mcp-servers/pull/19595 | pending | Gaming section, Glama score badge added. Bot labels: `has-glama`, `valid-name`, `has-emoji`; check passes. Waiting for a maintainer to merge. PR branch `add-tufan-blox-bridge` on the fork drgost1/awesome-mcp-servers. |
 | Official MCP Registry | https://registry.modelcontextprotocol.io | todo | `server.json` and npm `mcpName` (`io.github.drgost1/tufan-blox-bridge`) are ready. Needs a GitHub device login that only the account owner can approve: from the repo folder run `mcp-publisher login github`, then `mcp-publisher publish`. PulseMCP and other directories copy from this registry automatically. |
