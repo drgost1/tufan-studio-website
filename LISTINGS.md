@@ -1,6 +1,6 @@
 # Where Tufan Studio products are listed
 
-Every external page that lists or links a Tufan Studio product. Each one has to be checked or updated when its product changes (version, tool count, description). Last updated 2026-11-16 (v1.2.0).
+Every external page that lists or links a Tufan Studio product. Each one has to be checked or updated when its product changes (version, tool count, description). Last updated 2026-11-16 (v1.2.1).
 
 Status key: **live**, **pending** (submitted, waiting on someone), **todo** (not done yet), **skipped** (decided against, with the reason).
 
@@ -8,7 +8,7 @@ Status key: **live**, **pending** (submitted, waiting on someone), **todo** (not
 
 ## Tufan-Blox-Bridge (Roblox Studio MCP server and plugin)
 
-Current version: **1.2.0** on GitHub (released 2026-11-16; npm still at 1.1.0 until `npm publish` is run from `server/` after `npm login`), **87 tools** (28 in core mode, 50 in read-only mode). Site hub: https://www.tufanstudio.net/roblox-studio-mcp
+Current version: **1.2.1** on GitHub (released 2026-11-16; npm still at 1.1.0 until `npm publish` is run from `server/` after `npm login`), **87 tools** (28 in core mode, 50 in read-only mode). Site hub: https://www.tufanstudio.net/roblox-studio-mcp
 
 ### Listings
 
