@@ -22,8 +22,24 @@ export function hasPageBooted() {
   return pageBooted;
 }
 
+/**
+ * True when the loader's CSS fail-safe opened the shutter before the page
+ * hydrated (slow link, or scripts that never arrived). The visitor is already
+ * looking at the hero, so hiding it again to replay an entrance would flash.
+ */
+let introBypassed = false;
+
 export function resetIntro() {
   introDone = false;
+  introBypassed = false;
+}
+
+export function markIntroBypassed() {
+  introBypassed = true;
+}
+
+export function wasIntroBypassed() {
+  return introBypassed;
 }
 
 export function markIntroDone() {

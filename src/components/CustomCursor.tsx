@@ -2,9 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 
+const INTERACTIVE_SELECTOR = "a, button, [role='button'], input, .glass-card, .portfolio-card, .team-card";
+
 export default function CustomCursor() {
   const cursorRef = useRef<HTMLDivElement>(null);
   const trailRef = useRef<HTMLDivElement>(null);
+  const shownRef = useRef(false);
   const [hovering, setHovering] = useState(false);
   const [visible, setVisible] = useState(false);
   const [pressing, setPressing] = useState(false);
@@ -14,61 +17,46 @@ export default function CustomCursor() {
     const hasFinePointer = window.matchMedia("(pointer: fine)").matches;
     if (!hasFinePointer) return;
 
-    const onMove = (e: MouseEvent) => {
-      if (!visible) setVisible(true);
+    const onMove = (event: MouseEvent) => {
+      if (!shownRef.current) {
+        shownRef.current = true;
+        setVisible(true);
+      }
       if (cursorRef.current) {
-        cursorRef.current.style.left = `${e.clientX}px`;
-        cursorRef.current.style.top = `${e.clientY}px`;
+        cursorRef.current.style.left = `${event.clientX}px`;
+        cursorRef.current.style.top = `${event.clientY}px`;
       }
       if (trailRef.current) {
-        trailRef.current.style.left = `${e.clientX}px`;
-        trailRef.current.style.top = `${e.clientY}px`;
+        trailRef.current.style.left = `${event.clientX}px`;
+        trailRef.current.style.top = `${event.clientY}px`;
       }
     };
 
-    const onEnterInteractive = () => setHovering(true);
-    const onLeaveInteractive = () => setHovering(false);
-
-    const addListeners = () => {
-      const interactives = document.querySelectorAll("a, button, [role='button'], input, .glass-card, .portfolio-card, .team-card");
-      interactives.forEach((el) => {
-        el.addEventListener("mouseenter", onEnterInteractive);
-        el.addEventListener("mouseleave", onLeaveInteractive);
-      });
-      return interactives;
+    // One delegated listener instead of a listener pair on every link and card.
+    // That needed a MutationObserver to re-bind after each DOM change, which
+    // re-scanned the whole page many times a second while things animated.
+    const onOver = (event: MouseEvent) => {
+      const target = event.target instanceof Element ? event.target : null;
+      setHovering(Boolean(target?.closest(INTERACTIVE_SELECTOR)));
     };
 
     const onDown = () => setPressing(true);
     const onUp = () => setPressing(false);
 
-    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mousemove", onMove, { passive: true });
+    document.addEventListener("mouseover", onOver, { passive: true });
     window.addEventListener("mousedown", onDown);
     window.addEventListener("mouseup", onUp);
     window.addEventListener("blur", onUp);
 
-    // Initial + observe DOM changes
-    let interactives = addListeners();
-    const observer = new MutationObserver(() => {
-      interactives.forEach((el) => {
-        el.removeEventListener("mouseenter", onEnterInteractive);
-        el.removeEventListener("mouseleave", onLeaveInteractive);
-      });
-      interactives = addListeners();
-    });
-    observer.observe(document.body, { childList: true, subtree: true });
-
     return () => {
       window.removeEventListener("mousemove", onMove);
+      document.removeEventListener("mouseover", onOver);
       window.removeEventListener("mousedown", onDown);
       window.removeEventListener("mouseup", onUp);
       window.removeEventListener("blur", onUp);
-      observer.disconnect();
-      interactives.forEach((el) => {
-        el.removeEventListener("mouseenter", onEnterInteractive);
-        el.removeEventListener("mouseleave", onLeaveInteractive);
-      });
     };
-  }, [visible]);
+  }, []);
 
   return (
     <>

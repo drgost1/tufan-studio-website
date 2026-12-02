@@ -1,9 +1,11 @@
 // Content for the three hire pages. Every claim here is backed by something real:
 // a live URL, a product on sale or Nafis's CV. Don't add numbers that can't be checked.
 
+import { SERVICE_NAV_LABELS, type ServiceSlug } from "@/lib/serviceNav";
+
 export const SITE_URL = "https://www.tufanstudio.net";
 
-export type ServiceSlug = "fivem-developer" | "web-developer" | "roblox-developer";
+export type { ServiceSlug };
 
 export type ServiceWorkItem = {
   title: string;
@@ -46,7 +48,7 @@ export type ServicePageContent = {
 export const SERVICE_PAGES: Record<ServiceSlug, ServicePageContent> = {
   "fivem-developer": {
     slug: "fivem-developer",
-    navLabel: "FiveM Developer",
+    navLabel: SERVICE_NAV_LABELS["fivem-developer"],
     metaTitle: "FiveM Developer for Custom Scripts & Servers",
     metaDescription:
       "Hire a FiveM developer for custom Lua scripts, React NUI, framework bridges and server setup on Qbox, QBCore and ESX. Written by hand, validated server-side.",
@@ -181,7 +183,7 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageContent> = {
 
   "web-developer": {
     slug: "web-developer",
-    navLabel: "Web Developer",
+    navLabel: SERVICE_NAV_LABELS["web-developer"],
     metaTitle: "Web Developer for Custom Websites & Web Apps",
     metaDescription:
       "Custom website development from a studio with 80+ websites built. Laravel and Next.js sites, stores and web apps designed, deployed and run from Bangladesh.",
@@ -326,7 +328,7 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageContent> = {
 
   "roblox-developer": {
     slug: "roblox-developer",
-    navLabel: "Roblox Developer",
+    navLabel: SERVICE_NAV_LABELS["roblox-developer"],
     metaTitle: "Roblox Developer for Games & Luau Scripts",
     metaDescription:
       "Hire a Roblox developer for Luau gameplay scripts, catalog avatar systems, emote menus, Studio plugins and 3D assets. Built and reviewed by Tufan Studio.",

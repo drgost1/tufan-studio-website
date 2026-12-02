@@ -7,7 +7,7 @@ import LightningStrikes from "./LightningStrikes";
 import KitsuneLogo from "./KitsuneLogo";
 import Marquee from "./Marquee";
 import { BRAND } from "@/lib/constants";
-import { onIntroDone } from "@/lib/intro";
+import { onIntroDone, wasIntroBypassed } from "@/lib/intro";
 import { scrollToId } from "@/lib/sections";
 
 const HERO_SERVICES = ["FiveM Servers & Scripts", "GTA V Cinematics", "Roblox", "Websites"];
@@ -21,17 +21,19 @@ export default function Hero() {
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Skipped for reduced motion, and when the loader's fail-safe has already
+    // shown the hero: hiding it again to replay the entrance would flash.
+    const skipEntrance = window.matchMedia("(prefers-reduced-motion: reduce)").matches || wasIntroBypassed();
 
     const ctx = gsap.context(() => {
-      if (reduce) return;
+      if (skipEntrance) return;
       gsap.set([".hero-logo", ".hero-kicker", ".hero-char", ".hero-tagline", ".hero-copy", ".hero-cta", ".hero-hud"], {
         autoAlpha: 0,
       });
     }, section);
 
     const stopWaiting = onIntroDone(() => {
-      if (reduce) return;
+      if (skipEntrance) return;
       ctx.add(() => {
         const timeline = gsap.timeline({ defaults: { ease: "power3.out" } });
         timeline

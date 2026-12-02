@@ -3,12 +3,12 @@
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useAnimationControls } from "framer-motion";
 import KitsuneLogo from "./KitsuneLogo";
 import { NAV_LINKS, SOCIALS } from "@/lib/constants";
-import { SERVICE_PAGE_LIST } from "@/lib/servicePages";
+import { SERVICE_NAV } from "@/lib/serviceNav";
 import { DiscordIcon, MenuIcon, CloseIcon } from "./Icons";
-import { hasPageBooted, markPageBooted } from "@/lib/intro";
+import { hasPageBooted, markPageBooted, onIntroDone, wasIntroBypassed } from "@/lib/intro";
 import { scrollToId, scrollToTarget } from "@/lib/sections";
 
 export default function Navigation() {
@@ -17,14 +17,27 @@ export default function Navigation() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const isServicePage = SERVICE_PAGE_LIST.some((service) => pathname === `/${service.slug}`);
+  const isServicePage = SERVICE_NAV.some((service) => pathname === `/${service.slug}`);
   // Slides in as the home intro shutter opens. Anywhere else there is no shutter
   // to wait for, and a nav that vanishes on every page change eats clicks.
   const [entersWithIntro] = useState(() => isHome && !hasPageBooted());
+  const navControls = useAnimationControls();
 
   useEffect(() => {
     markPageBooted();
   }, []);
+
+  // The server HTML ships the nav in place, so it is there even if no script
+  // ever runs. Once hydrated it is parked above the screen (unseen, the shutter
+  // is still closed) and dropped in as the shutter opens. If the loader's
+  // fail-safe already opened the shutter, the nav is on screen: leave it.
+  useEffect(() => {
+    if (!entersWithIntro || wasIntroBypassed()) return;
+    navControls.set({ y: -100 });
+    return onIntroDone(() => {
+      navControls.start({ y: 0, transition: { duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] } });
+    });
+  }, [entersWithIntro, navControls]);
 
   useEffect(() => {
     const container = document.querySelector(".scroll-container");
@@ -73,9 +86,8 @@ export default function Navigation() {
   return (
     <>
       <motion.nav
-        initial={entersWithIntro ? { y: -100 } : false}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.8, delay: 1.5, ease: [0.25, 0.46, 0.45, 0.94] }}
+        initial={false}
+        animate={navControls}
         className={`fixed top-0 left-0 right-0 z-[51] transition-all duration-500 ${
           scrolled
             ? "bg-storm-black/80 backdrop-blur-xl border-b border-white/5"
@@ -176,7 +188,7 @@ export default function Navigation() {
               </button>
               <div className="invisible absolute left-1/2 top-full z-10 w-56 -translate-x-1/2 pt-4 opacity-0 transition-all duration-200 group-hover/hire:visible group-hover/hire:opacity-100 group-focus-within/hire:visible group-focus-within/hire:opacity-100">
                 <div className="overflow-hidden rounded-xl border border-white/10 bg-storm-black/95 p-2 shadow-2xl shadow-black/70 backdrop-blur-xl">
-                  {SERVICE_PAGE_LIST.map((service) => (
+                  {SERVICE_NAV.map((service) => (
                     <Link
                       key={service.slug}
                       href={`/${service.slug}`}
@@ -257,7 +269,7 @@ export default function Navigation() {
                 className="mt-2 flex flex-col items-center gap-3 border-t border-white/10 pt-6"
               >
                 <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-storm-red">Hire Us</span>
-                {SERVICE_PAGE_LIST.map((service) => (
+                {SERVICE_NAV.map((service) => (
                   <Link
                     key={service.slug}
                     href={`/${service.slug}`}

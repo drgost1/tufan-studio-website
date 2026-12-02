@@ -13,9 +13,11 @@ import Contact from "@/components/Contact";
 import CustomCursor from "@/components/CustomCursor";
 import ScrollProgress from "@/components/ScrollProgress";
 import { useHashArrival } from "@/lib/sections";
+import { useOffscreenPause } from "@/lib/useOffscreenPause";
 
 export default function Home() {
   useHashArrival();
+  useOffscreenPause();
 
   return (
     <>
