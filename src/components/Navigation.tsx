@@ -88,7 +88,10 @@ export default function Navigation() {
       <motion.nav
         initial={false}
         animate={navControls}
-        className={`fixed top-0 left-0 right-0 z-[51] transition-all duration-500 ${
+        // Only the scrolled-state paint is eased here. `transition-all` would also ease
+        // the transform that drives the entrance, turning the instant park into a
+        // visible half-second slide.
+        className={`fixed top-0 left-0 right-0 z-[51] transition-[background-color,border-color,backdrop-filter,-webkit-backdrop-filter] duration-500 ${
           scrolled
             ? "bg-storm-black/80 backdrop-blur-xl border-b border-white/5"
             : "bg-transparent"
