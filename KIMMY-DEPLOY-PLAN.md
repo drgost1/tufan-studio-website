@@ -8,7 +8,7 @@ Handoff plan for Kimmy. Verified against the live servers on **2026-07-21** — 
 
 | Thing | State |
 |---|---|
-| Local repo | `ALL_WEBSITES\clvps1\tufan-studio-website`, branch `master` @ `553b405`, clean, pushed |
+| Local repo | `Engineering\clvps1\tufan-studio-website`, branch `master` @ `553b405`, clean, pushed |
 | GitHub | `https://github.com/drgost1/tufan-studio-website` (origin) |
 | Stack | Next.js **16.2.1** + React 19.2.4, Tailwind v4, GSAP + Framer Motion, TypeScript. Single-page app (`src/app/page.tsx` + ~16 components), no API routes, no DB |
 | Current hosting | clvps1 (217.217.253.236) — **IP preview only**: nginx listens on `:8008` → proxies `127.0.0.1:3069`, systemd unit `tufan-studio.service` runs `bun run start -- -p 3069` as user `claude` from `/var/www/tufan-studio-website`. No domain, no SSL |
@@ -35,7 +35,7 @@ Handoff plan for Kimmy. Verified against the live servers on **2026-07-21** — 
 
 ## Phase 1 — Local update pass
 
-Work in `ALL_WEBSITES\clvps1\tufan-studio-website` on `master` (or a `launch/tufanstudio-net` branch if you prefer; merge before Phase 2).
+Work in `Engineering\clvps1\tufan-studio-website` on `master` (or a `launch/tufanstudio-net` branch if you prefer; merge before Phase 2).
 
 1. **Fix metadata** in `src/app/layout.tsx`:
    - `metadataBase: new URL("https://tufanstudio.net")`
@@ -178,9 +178,9 @@ nginx -t && systemctl reload nginx
 # Keep /var/www/tufan-studio-website for ~1 week as a safety copy, then delete.
 ```
 
-Locally, move the project folder to match the VPS convention (`ALL_WEBSITES\<VPS>\<domain>`):
+Locally, move the project folder to match the VPS convention (`Engineering\<VPS>\<domain>`):
 ```powershell
-Move-Item "C:\Users\drgos_5ax3dfg\Desktop\ALL_WEBSITES\clvps1\tufan-studio-website" "C:\Users\drgos_5ax3dfg\Desktop\ALL_WEBSITES\yopekka-vps\tufanstudio.net"
+Move-Item "C:\Users\drgos_5ax3dfg\Desktop\Projects\Engineering\clvps1\tufan-studio-website" "C:\Users\drgos_5ax3dfg\Desktop\Projects\Engineering\yopekka-vps\tufanstudio.net"
 ```
 (The untracked `.codegraph\` folder just moves along — fine.)
 
